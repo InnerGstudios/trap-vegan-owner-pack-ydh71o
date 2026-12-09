@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="logo.png">
 <title>Trap Vegan Owner Pack — Sheets</title>
 <style>
 :root{--ink:#1c1c1c;--char:#232323;--char2:#151515;--lime:#a6c93c;--lime-d:#7fa322;--lime-soft:#eef3d8;--cream:#f7f2e4;--paper:#fffdf6;--line:#ddd3ba;--shadow:0 10px 30px rgba(28,28,28,.10);--shadow-sm:0 3px 12px rgba(28,28,28,.08)}
@@ -19,11 +20,12 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .current-section::before{content:"● ";color:var(--lime);font-size:10px}
 .contents-btn{flex:0 0 auto;background:var(--lime);color:#111;font-weight:800;font-size:13px;text-decoration:none;border-radius:999px;padding:9px 14px;min-height:40px;display:inline-flex;align-items:center}
 .contents-btn:active{transform:scale(.97)}
-nav{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;padding:0 10px 10px;max-width:1060px;margin:0 auto}
-nav a{color:#eee;text-decoration:none;font-size:10px;line-height:1.15;border:1px solid #454545;border-radius:12px;padding:6px 3px;white-space:normal;text-align:center;min-height:42px;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s,transform .15s}
-@media(min-width:700px){nav a{font-size:11.5px;min-height:38px}}
+nav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;padding:0 10px 10px;max-width:1060px;margin:0 auto}
+nav a{min-width:0;overflow-wrap:break-word;color:#eee;text-decoration:none;font-size:10px;line-height:1.15;border:1px solid #454545;border-radius:12px;padding:6px 3px;white-space:normal;text-align:center;min-height:42px;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s,transform .15s}
+@media(min-width:700px){nav a{font-size:11.5px;min-height:40px}}
 nav a:active{transform:scale(.96)}
 nav a.on{background:var(--lime);color:#111;border-color:var(--lime);font-weight:800}
+@media (max-width:520px){nav{gap:4px;padding:0 6px 8px}nav a{font-size:9px;padding:5px 1px;border-radius:10px}}
 main{max-width:980px;margin:0 auto;padding:18px 12px 70px}
 /* sheets */
 .sheet{display:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;margin:0 0 18px;box-shadow:var(--shadow-sm)}
@@ -69,6 +71,8 @@ h3{font-size:16.5px;margin:20px 0 8px}
 .saved-note{font-size:12.5px;color:#6a7a3a;min-height:16px}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #ece3c8;border-radius:12px;background:#fff}
 table{border-collapse:collapse;width:100%;min-width:640px}
+td.item{width:32%;min-width:170px}input.f.item-name{min-width:160px;font-weight:700}
+.tbl-wrap{scrollbar-width:thin}
 th{background:var(--char);color:#fff;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;padding:10px 7px;text-align:left}
 th.c,td.c{text-align:center}
 td{border-bottom:1px solid #efe8d2;padding:4px;vertical-align:middle}
@@ -163,6 +167,7 @@ tr.cleared td{opacity:.45}
  .sheet{display:none!important;border:0;box-shadow:none;margin:0;padding:0;animation:none}
  body[data-print] .sheet{display:none!important}
  body[data-print] .sheet.printing{display:block!important}
+ body:not([data-print]) .sheet.active{display:block!important}
  .sheet-head{background:#fff!important;color:#111;border-bottom:3px solid #333}
  .sheet-head .sub{color:#444}
  .reveal{opacity:1!important;transform:none!important}
@@ -354,7 +359,7 @@ function loadStore(){
   try{
     var data=JSON.parse(raw);
     if(data&&typeof data==="object"){
-      if(data.fields&&typeof data.fields==="object") return {version:STORE_VERSION,updatedAt:data.updatedAt||null,fields:data.fields};
+      if(data.fields&&typeof data.fields==="object") return {version:STORE_VERSION,updatedAt:data.updatedAt||null,fields:data.fields,manual:(data.manual&&typeof data.manual==="object")?data.manual:{}};
       // v1 flat map forward-compat
       var f={}; Object.keys(data).forEach(function(k){ if(typeof data[k]==="string") f[k]=data[k]; });
       return {version:STORE_VERSION,updatedAt:null,fields:f};
@@ -397,9 +402,9 @@ document.addEventListener("click",function(e){
   if(s){ saveSheet(s.getAttribute("data-save")); return; }
 });
 function num(key){ var el=document.querySelector('[data-key="'+key+'"]'); if(!el) return NaN; var v=parseFloat(String(el.value).replace(/[^0-9.\-]/g,"")); return isNaN(v)?NaN:v; }
-function setAuto(key,val){ var el=document.querySelector('[data-key="'+key+'"]'); if(!el||el.dataset.manual==="1") return; if(isNaN(val)) return; el.value=(Math.round(val*100)/100).toString(); store.fields[key]=el.value; }
+function setAuto(key,val){ var el=document.querySelector('[data-key="'+key+'"]'); if(!el||el.dataset.manual==="1"||(store.manual&&store.manual[key]==="1")) return; if(isNaN(val)) return; el.value=(Math.round(val*100)/100).toString(); store.fields[key]=el.value; }
 function autoNumbers(changed){
-  if(changed){ var ck=changed.getAttribute("data-key"); if(/avg-ticket|food-cost|food-cost-pct|labor-pct/.test(ck)) changed.dataset.manual="1"; }
+  if(changed){ var ck=changed.getAttribute("data-key"); if(/avg-ticket|food-cost|food-cost-pct|labor-pct/.test(ck)){ changed.dataset.manual="1"; store.manual=store.manual||{}; store.manual[ck]="1"; } }
   ["thisweek","lastweek"].forEach(function(w){
     var sales=num("weekly-numbers|r-sales|"+w), orders=num("weekly-numbers|r-orders|"+w);
     if(sales&&orders) setAuto("weekly-numbers|r-avg-ticket|"+w, sales/orders);
@@ -448,7 +453,7 @@ function saveSheet(id){
 function sheetProgress(sec){
   var total=0,filled=0;
   sec.querySelectorAll("[data-key]").forEach(function(el){
-    if(el.classList.contains("item-name")||el.classList.contains("edit-text")) return;
+    var _k=el.getAttribute("data-key")||""; if(el.classList.contains("item-name")||el.classList.contains("edit-text")||/\|unit$/.test(_k)) return;
     total++;
     if(el.classList.contains("xbtn")){ if(el.classList.contains("done")) filled++; }
     else if(String(el.value||"").trim()!=="") filled++;
