@@ -120,8 +120,34 @@ a.to-contents-link:active{transform:scale(.97)}
 .demo-point{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:13.5px;line-height:1.45}
 .demo-point strong{display:block;font-size:14px;margin-bottom:3px}
 @media(max-width:640px){.demo-frame-wrap{max-width:none;border-radius:22px;padding:7px}.demo-frame{border-radius:16px;min-height:520px}.demo-points{grid-template-columns:1fr}}
+
+/* questions, answered */
+.qa-intro{font-size:15px;line-height:1.55}
+.qa-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+details.qa{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px rgba(28,28,28,.05);overflow:hidden}
+details.qa summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:15px 16px;font-weight:800;font-size:15.5px;line-height:1.3;min-height:56px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary:active{background:var(--lime-soft)}
+.qa-num{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--char);color:var(--lime);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.qa-chev{margin-left:auto;color:var(--lime-d);font-weight:800;font-size:18px;transition:transform .25s ease;flex:0 0 auto}
+details.qa[open ] .qa-chev{transform:rotate(180deg)}
+.qa-body{padding:0 16px 16px 60px;font-size:14.5px;line-height:1.6;color:#333}
+.qa-body p{margin:0 0 8px}
+@media(max-width:640px){.qa-body{padding-left:16px}}
+.qa-next{background:linear-gradient(120deg,var(--char2),#2e3a1c);color:#fff;border-radius:14px;padding:18px;margin-top:16px;text-align:center}
+.qa-next p{margin:0 0 12px;font-size:15px;line-height:1.55}
+.qa-next a{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;background:var(--lime);color:#111;font-weight:800;border-radius:999px;text-decoration:none;font-size:15px}
+.qa-next a:active{transform:scale(.97)}
+/* clover strip */
+.clover-strip{margin:18px 0 6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.clover-strip h3{margin:0 0 12px}
+.clover-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.clover-step{background:var(--lime-soft);border-radius:12px;padding:13px;font-size:13.5px;line-height:1.5}
+.clover-step .n{display:flex;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#111;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.clover-step strong{display:block;font-size:14px;margin-bottom:3px}
+@media(max-width:640px){.clover-steps{grid-template-columns:1fr}}
 @media print{
- body{background:#fff} .mini-nav,header.top,nav,.actions,.saved-note,.no-print,.hero,.demo-frame-wrap,.demo-full,.progress-pill,.toc{display:none!important}
+ body{background:#fff} .mini-nav,header.top,nav,.actions,.saved-note,.no-print,.hero,.demo-frame-wrap,.demo-full,.progress-pill,.toc,.qa-next{display:none!important}
  main{padding:0;max-width:none}
  .sheet{display:none!important;border:0;box-shadow:none;margin:0;padding:0;animation:none}
  body[data-print] .sheet{display:none!important}
@@ -137,7 +163,7 @@ a.to-contents-link:active{transform:scale(.97)}
 }
 </style></head>
 <body>
-<header class="mini-nav no-print"><div class="mini-row"><a class="mini-brand" href="#home"><img src="logo.png" alt="Trap Vegan logo"><span>Trap Vegan <em>Owner Pack</em></span></a><span class="current-section" id="currentSection">Start Here</span><a class="contents-btn" href="#contents">☰ Contents</a></div><nav id="nav"><a class="navlink" href="#home">Start Here</a><a class="navlink" href="#app">App + Dashboard</a><a class="navlink" href="#inv-produce">Inventory — Produce</a><a class="navlink" href="#inv-frozen">Inventory — Frozen</a><a class="navlink" href="#inv-proteins">Inventory — Proteins & Alternatives</a><a class="navlink" href="#inv-dry">Inventory — Dry Goods & Bread</a><a class="navlink" href="#inv-beverages">Inventory — Beverages & Smoothies</a><a class="navlink" href="#inv-packaging">Inventory — Packaging & Cleaning</a><a class="navlink" href="#inv-blank-master">Inventory — Blank Master</a><a class="navlink" href="#vendor-order-guide">Vendor Order Guide</a><a class="navlink" href="#daily-prep">Daily Prep + 86 Board</a><a class="navlink" href="#waste-log">Waste Log</a><a class="navlink" href="#opening-checklist">Opening Checklist</a><a class="navlink" href="#closing-checklist">Closing Checklist</a><a class="navlink" href="#temp-cleaning-log">Temperature + Cleaning Log</a><a class="navlink" href="#weekly-numbers">Weekly Numbers</a><a class="navlink" href="#elevate">Elevate: 90 Days</a></nav></header>
+<header class="mini-nav no-print"><div class="mini-row"><a class="mini-brand" href="#home"><img src="logo.png" alt="Trap Vegan logo"><span>Trap Vegan <em>Owner Pack</em></span></a><span class="current-section" id="currentSection">Start Here</span><a class="contents-btn" href="#contents">☰ Contents</a></div><nav id="nav"><a class="navlink" href="#home">Start Here</a><a class="navlink" href="#app">App + Dashboard</a><a class="navlink" href="#questions">Questions, Answered</a><a class="navlink" href="#inv-produce">Inventory — Produce</a><a class="navlink" href="#inv-frozen">Inventory — Frozen</a><a class="navlink" href="#inv-proteins">Inventory — Proteins & Alternatives</a><a class="navlink" href="#inv-dry">Inventory — Dry Goods & Bread</a><a class="navlink" href="#inv-beverages">Inventory — Beverages & Smoothies</a><a class="navlink" href="#inv-packaging">Inventory — Packaging & Cleaning</a><a class="navlink" href="#inv-blank-master">Inventory — Blank Master</a><a class="navlink" href="#vendor-order-guide">Vendor Order Guide</a><a class="navlink" href="#daily-prep">Daily Prep + 86 Board</a><a class="navlink" href="#waste-log">Waste Log</a><a class="navlink" href="#opening-checklist">Opening Checklist</a><a class="navlink" href="#closing-checklist">Closing Checklist</a><a class="navlink" href="#temp-cleaning-log">Temperature + Cleaning Log</a><a class="navlink" href="#weekly-numbers">Weekly Numbers</a><a class="navlink" href="#elevate">Elevate: 90 Days</a></nav></header>
 <main>
 <section class="sheet" id="sheet-home" data-sheet="home">
 <div class="hero no-print"><img class="hero-logo" src="logo.png" alt="Trap Vegan logo"><p class="hero-eyebrow">OWNER PACK</p><h2>Start Here</h2><p class="hero-sub">One pack. Every sheet the house runs on. No account, no app to install — this page is the pack.</p><p class="hero-tag">DOPE • HEALTHY • GOOD AF</p><div class="hero-actions"><a class="hero-btn primary" href="#app">▶ Try the app + dashboard</a><a class="hero-btn ghost" href="#inv-produce">Start a count</a><a class="hero-btn ghost" href="#contents">☰ Contents</a></div><div class="hero-chips"><span class="chip"><strong>14</strong> working sheets</span><span class="chip">Your real menu inside</span><span class="chip">Saves on this device</span><span class="chip" id="packProgress">Ready when you are</span></div></div>
@@ -149,21 +175,22 @@ a.to-contents-link:active{transform:scale(.97)}
 <div class="toc-list">
 <a class="toc-row" href="#home"><span class="toc-num">1</span><span><span class="toc-name">Start Here</span><span class="toc-desc">How this pack works and the weekly rhythm.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
 <a class="toc-row" href="#app"><span class="toc-num">2</span><span><span class="toc-name">App Prototype + Dashboard</span><span class="toc-desc">See the full loop: order in, kitchen moving, customer watching.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#inv-produce"><span class="toc-num">3</span><span><span class="toc-name">Inventory — Produce</span><span class="toc-desc">Fresh produce for burgers, wraps, salads, bowls, and smoothies.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#inv-frozen"><span class="toc-num">4</span><span><span class="toc-name">Inventory — Frozen</span><span class="toc-desc">Frozen fruit, fry options, and freezer staples.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#inv-proteins"><span class="toc-num">5</span><span><span class="toc-name">Inventory — Proteins &amp; Alternatives</span><span class="toc-desc">Patties, plant proteins, cheeses, and house sauces.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#inv-dry"><span class="toc-num">6</span><span><span class="toc-name">Inventory — Dry Goods &amp; Bread</span><span class="toc-desc">Pantry, grains, breads, chips, and smoothie supplements.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#inv-beverages"><span class="toc-num">7</span><span><span class="toc-name">Inventory — Beverages &amp; Smoothies</span><span class="toc-desc">Bases, bottled drinks, and the dessert case.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#inv-packaging"><span class="toc-num">8</span><span><span class="toc-name">Inventory — Packaging &amp; Cleaning</span><span class="toc-desc">Everything the order leaves in, and everything that keeps the house clean.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#inv-blank-master"><span class="toc-num">9</span><span><span class="toc-name">Inventory — Blank Master</span><span class="toc-desc">Type in any item, or print a stack for any count.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#vendor-order-guide"><span class="toc-num">10</span><span><span class="toc-name">Vendor Order Guide</span><span class="toc-desc">Built from the count; check every line in when the delivery lands.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#daily-prep"><span class="toc-num">11</span><span><span class="toc-name">Daily Prep + 86 Board</span><span class="toc-desc">Prep to par before open; anything at zero gets 86'd.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#waste-log"><span class="toc-num">12</span><span><span class="toc-name">Waste Log</span><span class="toc-desc">Log waste when it happens; the pattern is money talking.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#opening-checklist"><span class="toc-num">13</span><span><span class="toc-name">Opening Checklist</span><span class="toc-desc">Same standard every morning, whoever opens.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#closing-checklist"><span class="toc-num">14</span><span><span class="toc-name">Closing Checklist</span><span class="toc-desc">Leave the house ready for whoever opens.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#temp-cleaning-log"><span class="toc-num">15</span><span><span class="toc-name">Temperature + Cleaning Log</span><span class="toc-desc">Temps at open and close; note any action taken.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#weekly-numbers"><span class="toc-num">16</span><span><span class="toc-name">Weekly Numbers</span><span class="toc-desc">Fifteen minutes with the count, invoices, and register.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
-<a class="toc-row" href="#elevate"><span class="toc-num">17</span><span><span class="toc-name">Elevate: The Next 90 Days</span><span class="toc-desc">Small systems, compounding.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#questions"><span class="toc-num">3</span><span><span class="toc-name">Questions, Answered</span><span class="toc-desc">Clover, cost, points, ownership — answered plain.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#inv-produce"><span class="toc-num">4</span><span><span class="toc-name">Inventory — Produce</span><span class="toc-desc">Fresh produce for burgers, wraps, salads, bowls, and smoothies.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#inv-frozen"><span class="toc-num">5</span><span><span class="toc-name">Inventory — Frozen</span><span class="toc-desc">Frozen fruit, fry options, and freezer staples.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#inv-proteins"><span class="toc-num">6</span><span><span class="toc-name">Inventory — Proteins &amp; Alternatives</span><span class="toc-desc">Patties, plant proteins, cheeses, and house sauces.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#inv-dry"><span class="toc-num">7</span><span><span class="toc-name">Inventory — Dry Goods &amp; Bread</span><span class="toc-desc">Pantry, grains, breads, chips, and smoothie supplements.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#inv-beverages"><span class="toc-num">8</span><span><span class="toc-name">Inventory — Beverages &amp; Smoothies</span><span class="toc-desc">Bases, bottled drinks, and the dessert case.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#inv-packaging"><span class="toc-num">9</span><span><span class="toc-name">Inventory — Packaging &amp; Cleaning</span><span class="toc-desc">Everything the order leaves in, and everything that keeps the house clean.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#inv-blank-master"><span class="toc-num">10</span><span><span class="toc-name">Inventory — Blank Master</span><span class="toc-desc">Type in any item, or print a stack for any count.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#vendor-order-guide"><span class="toc-num">11</span><span><span class="toc-name">Vendor Order Guide</span><span class="toc-desc">Built from the count; check every line in when the delivery lands.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#daily-prep"><span class="toc-num">12</span><span><span class="toc-name">Daily Prep + 86 Board</span><span class="toc-desc">Prep to par before open; anything at zero gets 86'd.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#waste-log"><span class="toc-num">13</span><span><span class="toc-name">Waste Log</span><span class="toc-desc">Log waste when it happens; the pattern is money talking.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#opening-checklist"><span class="toc-num">14</span><span><span class="toc-name">Opening Checklist</span><span class="toc-desc">Same standard every morning, whoever opens.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#closing-checklist"><span class="toc-num">15</span><span><span class="toc-name">Closing Checklist</span><span class="toc-desc">Leave the house ready for whoever opens.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#temp-cleaning-log"><span class="toc-num">16</span><span><span class="toc-name">Temperature + Cleaning Log</span><span class="toc-desc">Temps at open and close; note any action taken.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#weekly-numbers"><span class="toc-num">17</span><span><span class="toc-name">Weekly Numbers</span><span class="toc-desc">Fifteen minutes with the count, invoices, and register.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
+<a class="toc-row" href="#elevate"><span class="toc-num">18</span><span><span class="toc-name">Elevate: The Next 90 Days</span><span class="toc-desc">Small systems, compounding.</span></span><span class="toc-arrow" aria-hidden="true">›</span></a>
 </div>
 </div>
 <p>Prefer paper? Ask InnerG Studios for the printable PDF backup of this pack.</p>
@@ -187,6 +214,7 @@ a.to-contents-link:active{transform:scale(.97)}
 <div class="sheet-head"><img class="logo-sm" src="logo.png" alt="Trap Vegan logo"><div><h2>App Prototype + Dashboard</h2><p class="sub">See the full loop: order in, kitchen moving, customer watching.</p></div></div><p class="to-contents no-print"><a class="to-contents-link" href="#contents">↑ Contents</a></p>
 <p class="demo-intro"><strong>Run it right here.</strong> The full prototype and staff dashboard live inside this page — tap through the guided tour, place an order, then work it from the kitchen side, all without leaving the pack.</p><div class="demo-frame-wrap no-print"><div class="demo-frame-top"><span class="demo-dot"></span>Trap Vegan — live prototype<span>guided tour inside</span></div><iframe class="demo-frame" src="https://innergstudios.github.io/trap-vegan-demo/" title="Trap Vegan app prototype and dashboard" loading="lazy" allow="fullscreen"></iframe></div><p class="demo-full no-print"><a href="https://innergstudios.github.io/trap-vegan-demo/" target="_blank" rel="noopener">Open full screen ↗</a></p>
 <p>This demo was made for Trap Vegan. Please keep it between the owners and managers rather than posting it publicly. The demo walks the whole run: browse the real menu, build a burger, check out as a guest, then step behind the counter into the staff dashboard and work that same order from Received to Ready while the customer tracker follows along.</p>
+<div class="clover-strip"><h3>How the Clover connection works</h3><div class="clover-steps"><div class="clover-step"><span class="n">1</span><strong>You approve it once</strong>Inside your own Clover account, you approve a secure connection. We never see your password.</div><div class="clover-step"><span class="n">2</span><strong>Orders flow in automatically</strong>Every app order lands in your Clover like any other order. No double entry, no second system to watch.</div><div class="clover-step"><span class="n">3</span><strong>One system of record</strong>Payments run through Clover and your reports stay in Clover, right where they already live.</div></div></div>
 <h3>What the dashboard does</h3>
 <ul>
 <li><strong>Overview</strong> — today's orders, revenue, what is waiting, and what is 86'd, at a glance.</li>
@@ -199,6 +227,25 @@ a.to-contents-link:active{transform:scale(.97)}
 <p><strong>How the dashboard and these sheets work together:</strong> the count tells the truth; the dashboard tells the customer. When a count says an item is out, 86 it in the menu manager the same minute. When the delivery lands, flip it back on.</p>
 <footer class="sheet-foot">Prepared by InnerG Studios for Trap Vegan — internal use.</footer>
 </section>
+<section class="sheet" id="sheet-questions" data-sheet="questions">
+<div class="sheet-head"><img class="logo-sm" src="logo.png" alt="Trap Vegan logo"><div><h2>Questions, Answered</h2><p class="sub">The questions every owner asks, answered plain — so the next conversation can be about decisions, not doubts.</p></div></div><p class="to-contents no-print"><a class="to-contents-link" href="#contents">↑ Contents</a></p>
+<p class="qa-intro">Tap any question to open the answer. If something here sparks a new question, bring it to the call — that is exactly what the call is for.</p>
+<div class="qa-list">
+<details class="qa"><summary><span class="qa-num">1</span>Does it connect to our Clover?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>Yes. The app connects to your existing Clover account through Clover's own secure connection. Orders placed in the app land in your Clover like any other order, payments run through Clover, and your reports stay in one place.</p><p>No new POS. No double entry. Setup is a secure token you approve once inside Clover — we never see your password.</p></div></details>
+<details class="qa"><summary><span class="qa-num">2</span>Do we need to buy new equipment?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>No. The upgrade works with the Clover you already have. Your kitchen sees orders on the staff dashboard and in Clover, on the screens already in the house.</p></div></details>
+<details class="qa"><summary><span class="qa-num">3</span>iPhone and Android?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>Both. Customers can order from iPhone or Android, and your staff dashboard works on a phone, tablet, or computer — whatever is already at the counter.</p></div></details>
+<details class="qa"><summary><span class="qa-num">4</span>What happens to Trap Points?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>Points move with the upgrade. Customers keep earning and redeeming, tied to their name, phone, and email like today.</p><p>We plan the move together with you, step by step, so nobody loses points in the switch.</p></div></details>
+<details class="qa"><summary><span class="qa-num">5</span>Can we change menu items and prices ourselves?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>Yes. From the dashboard Menu tab you can update items, prices, and photos yourselves, and flip an item off the moment it runs out. Changes show in the app right away — no waiting on anybody.</p></div></details>
+<details class="qa"><summary><span class="qa-num">6</span>How do customers pay?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>In the app, before pickup, through Clover's payment system. Once paid, the customer watches their order move: Received, Preparing, Ready.</p></div></details>
+<details class="qa"><summary><span class="qa-num">7</span>What does it cost?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>Scope and price are set together in one conversation after you try the demo above. You will see exactly what is included before anything starts.</p><p>No surprise fees, and nothing begins until you approve it.</p></div></details>
+<details class="qa"><summary><span class="qa-num">8</span>How long does it take?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>After we lock the scope together, build and testing follow the plan we agree on in that same conversation. You see progress at each step, and the app is tested with your real menu before customers ever touch it.</p></div></details>
+<details class="qa"><summary><span class="qa-num">9</span>Who owns our data and customer list?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>You do. Your menu, your customers, and your orders belong to Trap Vegan. InnerG Studios builds and supports the app — the house and everything in it stays yours.</p></div></details>
+<details class="qa"><summary><span class="qa-num">10</span>What do we do next?<span class="qa-chev" aria-hidden="true">⌄</span></summary><div class="qa-body"><p>Three simple moves: try the app at the top of this pack, put the sheets to work for a week, then one call with Ashton to lock the scope together — the Clover connection, Android and iPhone, and the launch plan.</p></div></details>
+</div>
+<div class="qa-next no-print"><p>Seen enough? Go back up, run the app one more time, then let's lock the scope together.</p><a href="#app">▶ Back to the app + dashboard</a></div>
+<footer class="sheet-foot">Prepared by InnerG Studios for Trap Vegan — internal use.</footer>
+</section>
+
 <section class="sheet" id="sheet-inv-produce" data-sheet="inv-produce">
 <div class="sheet-head"><img class="logo-sm" src="logo.png" alt="Trap Vegan logo"><div><h2>Inventory — Produce</h2><p class="sub">Fresh produce for burgers, wraps, salads, bowls, and smoothies.</p></div></div><p class="to-contents no-print"><a class="to-contents-link" href="#contents">↑ Contents</a></p>
 <div class="meta"><label>Count Date<input class="f " data-key="inv-produce|meta|count-date" type="text" inputmode="text" placeholder="" aria-label="inv-produce|meta|count-date"></label><label>Counted By<input class="f " data-key="inv-produce|meta|counted-by" type="text" inputmode="text" placeholder="" aria-label="inv-produce|meta|counted-by"></label><label>Week Of<input class="f " data-key="inv-produce|meta|week-of" type="text" inputmode="text" placeholder="" aria-label="inv-produce|meta|week-of"></label></div>
@@ -367,7 +414,7 @@ function saveSheet(id){
   persist();
   var sec=document.getElementById("sheet-"+id); if(!sec) return;
   var clone=sec.cloneNode(true);
-  clone.querySelectorAll(".actions,.saved-note,.to-contents,.progress-pill,.demo-frame-wrap,.demo-full,.hero,.toc").forEach(function(n){n.remove();});
+  clone.querySelectorAll(".actions,.saved-note,.to-contents,.progress-pill,.demo-frame-wrap,.demo-full,.hero,.toc,.qa-next").forEach(function(n){n.remove();});
   clone.querySelectorAll("input.f").forEach(function(inp){
     var span=document.createElement("span"); span.textContent=inp.value||""; span.className="v"+(inp.classList.contains("num")?" num":"")+(inp.classList.contains("c")?" c":""); inp.replaceWith(span);
   });
@@ -412,7 +459,7 @@ document.addEventListener("input",queueProgress);
 document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest(".xbtn")) queueProgress(); });
 if("IntersectionObserver" in window){
   var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); },{threshold:0.08,rootMargin:"0px 0px -4% 0px"});
-  document.querySelectorAll(".toc-row,.note,.tbl-wrap,.demo-point,.sheet h3").forEach(function(el){ el.classList.add("reveal"); io.observe(el); });
+  document.querySelectorAll(".toc-row,.note,.tbl-wrap,.demo-point,.sheet h3,details.qa,.clover-step").forEach(function(el){ el.classList.add("reveal"); io.observe(el); });
 }
 
 applyStore(); autoNumbers(null); route(); updateProgress();
