@@ -4,70 +4,132 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Trap Vegan Owner Pack — Sheets</title>
 <style>
-:root{--ink:#1c1c1c;--char:#262626;--lime:#a6c93c;--lime-d:#7fa322;--cream:#f7f2e4;--paper:#fffdf6;--line:#ddd3ba}
+:root{--ink:#1c1c1c;--char:#232323;--char2:#151515;--lime:#a6c93c;--lime-d:#7fa322;--lime-soft:#eef3d8;--cream:#f7f2e4;--paper:#fffdf6;--line:#ddd3ba;--shadow:0 10px 30px rgba(28,28,28,.10);--shadow-sm:0 3px 12px rgba(28,28,28,.08)}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink)}
-header.top{background:var(--char);color:#fff;padding:14px 16px;display:flex;gap:14px;align-items:center;position:sticky;top:0;z-index:20}
-header.top img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
-header.top h1{font-size:19px;margin:0;letter-spacing:.4px}
-header.top p{margin:2px 0 0;color:var(--lime);font-size:12px;letter-spacing:2px}
-nav{background:#111;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:92px;z-index:19}
-nav a{color:#eee;text-decoration:none;font-size:12.5px;border:1px solid #444;border-radius:999px;padding:6px 10px}
-nav a.on{background:var(--lime);color:#111;border-color:var(--lime);font-weight:700}
-main{max-width:980px;margin:0 auto;padding:16px 12px 60px}
-.sheet{display:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 14px 14px;margin:0 0 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.sheet.active{display:block}
-.sheet-head{display:flex;gap:12px;align-items:center;border-bottom:3px solid var(--lime);padding-bottom:10px;margin-bottom:12px}
-.logo-sm{width:56px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#f3ecd7 0%,var(--cream) 240px,#f9f5ea 100%);color:var(--ink);-webkit-tap-highlight-color:transparent}
+::selection{background:var(--lime);color:#111}
+/* sticky mini-nav */
+.mini-nav{position:sticky;top:0;z-index:50;background:rgba(21,21,21,.97);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.mini-row{display:flex;align-items:center;gap:10px;padding:8px 12px;max-width:1060px;margin:0 auto}
+.mini-brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.2px;min-width:0}
+.mini-brand img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:9px;padding:3px;flex:0 0 auto}
+.mini-brand em{font-style:normal;color:var(--lime)}
+.current-section{margin-left:auto;color:#d8d8d8;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.current-section::before{content:"● ";color:var(--lime);font-size:10px}
+.contents-btn{flex:0 0 auto;background:var(--lime);color:#111;font-weight:800;font-size:13px;text-decoration:none;border-radius:999px;padding:9px 14px;min-height:40px;display:inline-flex;align-items:center}
+.contents-btn:active{transform:scale(.97)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;max-width:1060px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{color:#eee;text-decoration:none;font-size:12.5px;border:1px solid #454545;border-radius:999px;padding:8px 12px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;transition:background .15s,color .15s,transform .15s}
+nav a:active{transform:scale(.96)}
+nav a.on{background:var(--lime);color:#111;border-color:var(--lime);font-weight:800}
+main{max-width:980px;margin:0 auto;padding:18px 12px 70px}
+/* sheets */
+.sheet{display:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;margin:0 0 18px;box-shadow:var(--shadow-sm)}
+.sheet.active{display:block;animation:riseIn .45s cubic-bezier(.2,.8,.25,1)}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sheet-head{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,var(--char2),var(--char) 65%,#2e3a1c);color:#fff;border-radius:14px;padding:14px;margin-bottom:14px;border-bottom:3px solid var(--lime)}
+.logo-sm{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:11px;padding:4px;flex:0 0 auto}
+.sheet-head h2{margin:0;font-size:21px;line-height:1.15}
+.sheet-head .sub{margin:4px 0 0;color:#d9e6b8;font-size:13.5px;line-height:1.4}
 h2{margin:0;font-size:20px} .sub{margin:3px 0 0;color:#555;font-size:13.5px}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
-.meta label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#555;display:flex;flex-direction:column;gap:4px}
-.note{background:#f1ecd9;border-left:4px solid var(--lime);padding:9px 11px;font-size:13.5px;border-radius:6px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px}
-.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;letter-spacing:.6px;cursor:pointer;font-size:14px}
+h3{font-size:16.5px;margin:20px 0 8px}
+/* hero */
+.hero{text-align:center;background:radial-gradient(120% 140% at 50% 0%,#2e3a1c 0%,var(--char) 55%,var(--char2) 100%);color:#fff;border-radius:18px;padding:28px 18px 24px;margin:-4px -4px 18px;border-bottom:4px solid var(--lime);overflow:hidden}
+.hero-logo{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:22px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.hero-eyebrow{margin:16px 0 6px;color:var(--lime);font-size:12px;font-weight:800;letter-spacing:3px}
+.hero h2{font-size:30px;line-height:1.1;margin:0}
+.hero-sub{margin:10px auto 0;max-width:560px;color:#e8e8e8;font-size:15px;line-height:1.55}
+.hero-tag{margin:12px 0 0;color:var(--lime);font-weight:800;letter-spacing:2px;font-size:13px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0 4px}
+.hero-btn{display:inline-flex;align-items:center;min-height:50px;padding:13px 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.hero-btn:active{transform:scale(.97)}
+.hero-btn.primary{background:var(--lime);color:#111;box-shadow:0 8px 20px rgba(166,201,60,.35)}
+.hero-btn.ghost{background:transparent;color:#fff;border:1.5px solid #666}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.chip{font-size:12.5px;color:#eee;border:1px solid #555;border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.05)}
+.chip strong{color:var(--lime)}
+/* reveal */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.25,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet.active{animation:none}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+/* forms */
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.meta label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#555;display:flex;flex-direction:column;gap:5px;font-weight:700}
+.note{background:var(--lime-soft);border-left:4px solid var(--lime);padding:11px 13px;font-size:14px;border-radius:8px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800;letter-spacing:.5px;cursor:pointer;font-size:14px;min-height:48px;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:scale(.96)}
 .btn.print{background:#111;color:var(--lime)} .btn.save{background:var(--lime);color:#111}
-.saved-note{font-size:12px;color:#6a7a3a;min-height:16px}
-.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.progress-pill{margin-left:auto;display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;color:#555;min-height:40px}
+.progress-bar{width:74px;height:8px;border-radius:99px;background:#eee5cb;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--lime);border-radius:99px;transition:width .35s ease}
+.progress-pill.complete{color:#111;border-color:var(--lime-d);background:var(--lime-soft)}
+.saved-note{font-size:12.5px;color:#6a7a3a;min-height:16px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #ece3c8;border-radius:12px;background:#fff}
 table{border-collapse:collapse;width:100%;min-width:640px}
-th{background:var(--char);color:#fff;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;padding:8px 6px;text-align:left}
+th{background:var(--char);color:#fff;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;padding:10px 7px;text-align:left}
 th.c,td.c{text-align:center}
-td{border-bottom:1px solid #e7dfc9;padding:4px;vertical-align:middle}
-td.item{font-size:13.5px;padding:8px 6px}
-input.f{width:100%;min-height:38px;border:1px solid #d8cfb2;border-radius:7px;background:#fff;padding:8px 7px;font-size:15px;line-height:1.25;color:var(--ink)}
+td{border-bottom:1px solid #efe8d2;padding:4px;vertical-align:middle}
+tbody tr:nth-child(even) td{background:#fffdf4}
+tbody tr:hover td{background:#f6f0da}
+td.item{font-size:13.5px;padding:9px 7px;font-weight:600}
+input.f{width:100%;min-height:42px;border:1.5px solid #d8cfb2;border-radius:9px;background:#fff;padding:9px 8px;font-size:15px;line-height:1.25;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 input.f.num{text-align:right} input.f.c{text-align:center}
-input.f:focus{outline:2px solid var(--lime-d);border-color:var(--lime-d)}
-.xbtn{width:38px;height:38px;border-radius:8px;border:1.5px solid #b9ad8a;background:#fff;font-weight:800;color:transparent;cursor:pointer;font-size:16px}
+input.f:focus{outline:none;border-color:var(--lime-d);box-shadow:0 0 0 3px rgba(166,201,60,.45)}
+.xbtn{width:44px;height:44px;border-radius:10px;border:1.5px solid #b9ad8a;background:#fff;font-weight:800;color:transparent;cursor:pointer;font-size:17px;transition:transform .12s,background .15s}
+.xbtn:active{transform:scale(.93)}
 .xbtn.done{background:var(--lime);color:#111;border-color:var(--lime-d)}
 .hint{font-size:12.5px;color:#666}
-.sheet-foot{margin-top:14px;font-size:11.5px;color:#777;border-top:1px solid var(--line);padding-top:8px}
+.sheet-foot{margin-top:16px;font-size:11.5px;color:#777;border-top:1px solid var(--line);padding-top:9px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:0 0 16px}
 .card h2{border-bottom:3px solid var(--lime);padding-bottom:8px;margin-bottom:10px}
-.biglink{display:block;background:#111;color:var(--lime);text-align:center;font-weight:800;padding:15px;border-radius:12px;text-decoration:none;font-size:16px;margin:12px 0}
-ul{padding-left:20px} li{margin:6px 0;font-size:14.5px;line-height:1.45}
-p{font-size:14.5px;line-height:1.5}
-@media(max-width:640px){.meta{grid-template-columns:1fr} nav{top:92px}}
-
-.toc{margin:16px 0 6px}
-.toc h3{margin:0 0 4px;font-size:17px}
-.toc .toc-intro{margin:0 0 10px;color:#555;font-size:13.5px}
-.toc-list{display:flex;flex-direction:column;gap:8px}
-a.toc-row{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);min-height:58px}
-a.toc-row:active{background:#f1ecd9}
-.toc-num{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--lime);color:#111;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
-.toc-name{display:block;font-weight:700;font-size:15.5px;line-height:1.25}
+ul{padding-left:20px} li{margin:7px 0;font-size:14.5px;line-height:1.5}
+p{font-size:14.5px;line-height:1.55}
+@media(max-width:640px){.meta{grid-template-columns:1fr}.current-section{display:none}.hero h2{font-size:26px}.hero-logo{width:124px;height:124px}.progress-pill{margin-left:0}}
+/* contents */
+.toc{margin:18px 0 6px}
+.toc h3{margin:0 0 4px;font-size:18px}
+.toc .toc-intro{margin:0 0 12px;color:#555;font-size:13.5px}
+.toc-list{display:flex;flex-direction:column;gap:9px}
+a.toc-row{display:flex;gap:13px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-decoration:none;color:var(--ink);min-height:62px;box-shadow:0 2px 8px rgba(28,28,28,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.toc-row:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--lime-d)}
+a.toc-row:active{transform:scale(.985);background:var(--lime-soft)}
+a.toc-row:focus-visible{outline:3px solid rgba(166,201,60,.6);outline-offset:2px}
+.toc-num{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--lime);color:#111;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(166,201,60,.4)}
+.toc-name{display:block;font-weight:800;font-size:15.5px;line-height:1.25}
 .toc-desc{display:block;color:#555;font-size:13px;line-height:1.35;margin-top:2px}
-.toc-arrow{margin-left:auto;color:var(--lime-d);font-weight:800;font-size:18px}
-.to-contents{margin:0 0 10px}
-a.to-contents-link{display:inline-block;color:var(--lime-d);font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px}
-.sheet{scroll-margin-top:190px}
-#contents{scroll-margin-top:190px}
+.toc-arrow{margin-left:auto;color:var(--lime-d);font-weight:800;font-size:20px;flex:0 0 auto}
+.to-contents{margin:0 0 12px}
+a.to-contents-link{display:inline-flex;align-items:center;min-height:40px;color:var(--lime-d);font-weight:800;font-size:13.5px;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px}
+a.to-contents-link:active{transform:scale(.97)}
+.sheet{scroll-margin-top:130px}
+#contents{scroll-margin-top:130px}
+/* embedded demo */
+.demo-intro{font-size:15px;line-height:1.55}
+.demo-frame-wrap{max-width:440px;margin:16px auto 6px;background:#111;border-radius:30px;padding:10px;box-shadow:0 22px 50px rgba(0,0,0,.28),0 0 0 2px #333}
+.demo-frame-top{display:flex;align-items:center;gap:7px;padding:4px 8px 10px;color:#ddd;font-size:12.5px;font-weight:700;letter-spacing:.4px}
+.demo-dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px rgba(166,201,60,.8)}
+.demo-frame-top span:last-child{margin-left:auto;color:#999;font-weight:600}
+.demo-frame{display:block;width:100%;height:min(80vh,840px);min-height:560px;border:0;border-radius:22px;background:#fff}
+.demo-full{text-align:center;margin:12px 0 4px}
+.demo-full a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1.5px solid var(--lime-d);border-radius:999px;color:var(--lime-d);font-weight:800;font-size:14px;text-decoration:none;background:#fff}
+.demo-full a:active{transform:scale(.97)}
+.demo-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.demo-point{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:13.5px;line-height:1.45}
+.demo-point strong{display:block;font-size:14px;margin-bottom:3px}
+@media(max-width:640px){.demo-frame-wrap{max-width:none;border-radius:22px;padding:7px}.demo-frame{border-radius:16px;min-height:520px}.demo-points{grid-template-columns:1fr}}
 @media print{
- body{background:#fff} header.top,nav,.actions,.saved-note,.no-print{display:none!important}
+ body{background:#fff} .mini-nav,header.top,nav,.actions,.saved-note,.no-print,.hero,.demo-frame-wrap,.demo-full,.progress-pill,.toc{display:none!important}
  main{padding:0;max-width:none}
- .sheet{display:none!important;border:0;box-shadow:none;margin:0;padding:0}
+ .sheet{display:none!important;border:0;box-shadow:none;margin:0;padding:0;animation:none}
  body[data-print] .sheet{display:none!important}
  body[data-print] .sheet.printing{display:block!important}
- input.f{border:0;border-bottom:1px solid #999;border-radius:0;min-height:26px;font-size:12px;padding:3px}
+ .sheet-head{background:#fff!important;color:#111;border-bottom:3px solid #333}
+ .sheet-head .sub{color:#444}
+ .reveal{opacity:1!important;transform:none!important}
+ input.f{border:0;border-bottom:1px solid #999;border-radius:0;min-height:26px;font-size:12px;padding:3px;box-shadow:none}
  th{background:#333!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  td.item{font-size:12px;padding:4px}
  .xbtn{border:1px solid #999} .xbtn.done{background:#ddd!important}
@@ -75,11 +137,10 @@ a.to-contents-link{display:inline-block;color:var(--lime-d);font-weight:700;font
 }
 </style></head>
 <body>
-<header class="top"><img src="logo.png" alt="Trap Vegan logo"><div><h1>Trap Vegan Owner Pack</h1><p>DOPE • HEALTHY • GOOD AF</p></div></header>
-<nav id="nav"><a class="navlink" href="#home">Start Here</a><a class="navlink" href="#app">App + Dashboard</a><a class="navlink" href="#inv-produce">Inventory — Produce</a><a class="navlink" href="#inv-frozen">Inventory — Frozen</a><a class="navlink" href="#inv-proteins">Inventory — Proteins & Alternatives</a><a class="navlink" href="#inv-dry">Inventory — Dry Goods & Bread</a><a class="navlink" href="#inv-beverages">Inventory — Beverages & Smoothies</a><a class="navlink" href="#inv-packaging">Inventory — Packaging & Cleaning</a><a class="navlink" href="#inv-blank-master">Inventory — Blank Master</a><a class="navlink" href="#vendor-order-guide">Vendor Order Guide</a><a class="navlink" href="#daily-prep">Daily Prep + 86 Board</a><a class="navlink" href="#waste-log">Waste Log</a><a class="navlink" href="#opening-checklist">Opening Checklist</a><a class="navlink" href="#closing-checklist">Closing Checklist</a><a class="navlink" href="#temp-cleaning-log">Temperature + Cleaning Log</a><a class="navlink" href="#weekly-numbers">Weekly Numbers</a><a class="navlink" href="#elevate">Elevate: 90 Days</a></nav>
+<header class="mini-nav no-print"><div class="mini-row"><a class="mini-brand" href="#home"><img src="logo.png" alt="Trap Vegan logo"><span>Trap Vegan <em>Owner Pack</em></span></a><span class="current-section" id="currentSection">Start Here</span><a class="contents-btn" href="#contents">☰ Contents</a></div><nav id="nav"><a class="navlink" href="#home">Start Here</a><a class="navlink" href="#app">App + Dashboard</a><a class="navlink" href="#inv-produce">Inventory — Produce</a><a class="navlink" href="#inv-frozen">Inventory — Frozen</a><a class="navlink" href="#inv-proteins">Inventory — Proteins & Alternatives</a><a class="navlink" href="#inv-dry">Inventory — Dry Goods & Bread</a><a class="navlink" href="#inv-beverages">Inventory — Beverages & Smoothies</a><a class="navlink" href="#inv-packaging">Inventory — Packaging & Cleaning</a><a class="navlink" href="#inv-blank-master">Inventory — Blank Master</a><a class="navlink" href="#vendor-order-guide">Vendor Order Guide</a><a class="navlink" href="#daily-prep">Daily Prep + 86 Board</a><a class="navlink" href="#waste-log">Waste Log</a><a class="navlink" href="#opening-checklist">Opening Checklist</a><a class="navlink" href="#closing-checklist">Closing Checklist</a><a class="navlink" href="#temp-cleaning-log">Temperature + Cleaning Log</a><a class="navlink" href="#weekly-numbers">Weekly Numbers</a><a class="navlink" href="#elevate">Elevate: 90 Days</a></nav></header>
 <main>
 <section class="sheet" id="sheet-home" data-sheet="home">
-<div class="sheet-head"><img class="logo-sm" src="logo.png" alt="Trap Vegan logo"><div><h2>Start Here</h2><p class="sub">One pack. Every sheet the house runs on. No account, no app to install — this page is the pack.</p></div></div><p class="to-contents no-print"><a class="to-contents-link" href="#contents">↑ Contents</a></p>
+<div class="hero no-print"><img class="hero-logo" src="logo.png" alt="Trap Vegan logo"><p class="hero-eyebrow">OWNER PACK</p><h2>Start Here</h2><p class="hero-sub">One pack. Every sheet the house runs on. No account, no app to install — this page is the pack.</p><p class="hero-tag">DOPE • HEALTHY • GOOD AF</p><div class="hero-actions"><a class="hero-btn primary" href="#app">▶ Try the app + dashboard</a><a class="hero-btn ghost" href="#inv-produce">Start a count</a><a class="hero-btn ghost" href="#contents">☰ Contents</a></div><div class="hero-chips"><span class="chip"><strong>14</strong> working sheets</span><span class="chip">Your real menu inside</span><span class="chip">Saves on this device</span><span class="chip" id="packProgress">Ready when you are</span></div></div>
 <p><strong>You're in.</strong> Everything for the restaurant lives on this page, on any phone, tablet, or computer. Tap a sheet name in Contents below (or in the bar above), tap a box, and type. Your entries save on this device automatically as you type, so a refresh never loses a count. Tap <strong>PRINT</strong> to print just that one sheet. Tap <strong>SAVE</strong> to download your filled copy to keep or send. Refresh the page any time to get our latest updates — your saved entries stay right where you left them.</p>
 
 <div class="toc no-print" id="contents">
@@ -124,8 +185,8 @@ a.to-contents-link{display:inline-block;color:var(--lime-d);font-weight:700;font
 </section>
 <section class="sheet" id="sheet-app" data-sheet="app">
 <div class="sheet-head"><img class="logo-sm" src="logo.png" alt="Trap Vegan logo"><div><h2>App Prototype + Dashboard</h2><p class="sub">See the full loop: order in, kitchen moving, customer watching.</p></div></div><p class="to-contents no-print"><a class="to-contents-link" href="#contents">↑ Contents</a></p>
-<a class="biglink" href="https://innergstudios.github.io/trap-vegan-demo/">Open the guided demo — no download, no account</a>
-<p>This link was made for Trap Vegan. Please keep it between the owners and managers rather than posting it publicly. The demo walks the whole run: browse the real menu, build a burger, check out as a guest, then step behind the counter into the staff dashboard and work that same order from Received to Ready while the customer tracker follows along.</p>
+<p class="demo-intro"><strong>Run it right here.</strong> The full prototype and staff dashboard live inside this page — tap through the guided tour, place an order, then work it from the kitchen side, all without leaving the pack.</p><div class="demo-frame-wrap no-print"><div class="demo-frame-top"><span class="demo-dot"></span>Trap Vegan — live prototype<span>guided tour inside</span></div><iframe class="demo-frame" src="https://innergstudios.github.io/trap-vegan-demo/" title="Trap Vegan app prototype and dashboard" loading="lazy" allow="fullscreen"></iframe></div><p class="demo-full no-print"><a href="https://innergstudios.github.io/trap-vegan-demo/" target="_blank" rel="noopener">Open full screen ↗</a></p>
+<p>This demo was made for Trap Vegan. Please keep it between the owners and managers rather than posting it publicly. The demo walks the whole run: browse the real menu, build a burger, check out as a guest, then step behind the counter into the staff dashboard and work that same order from Received to Ready while the customer tracker follows along.</p>
 <h3>What the dashboard does</h3>
 <ul>
 <li><strong>Overview</strong> — today's orders, revenue, what is waiting, and what is 86'd, at a glance.</li>
@@ -286,10 +347,13 @@ function showSheet(id){
   var found=false;
   document.querySelectorAll(".sheet").forEach(function(sec){ var on=sec.id==="sheet-"+id; sec.classList.toggle("active",on); if(on)found=true; });
   if(!found){ document.getElementById("sheet-home").classList.add("active"); id="home"; }
-  document.querySelectorAll("nav a").forEach(function(a){ a.classList.toggle("on",a.getAttribute("href")==="#"+id); });
-  window.scrollTo(0,0);
+  var label="Start Here";
+  document.querySelectorAll("nav a").forEach(function(a){ var on=a.getAttribute("href")==="#"+id; a.classList.toggle("on",on); if(on){ label=a.textContent; if(a.scrollIntoView) a.scrollIntoView({block:"nearest",inline:"center"}); } });
+  var cs=document.getElementById("currentSection"); if(cs) cs.textContent=label;
+  window.scrollTo({top:0,behavior:"auto"});
+  updateProgress();
 }
-function scrollToContents(){ var el=document.getElementById("contents"); if(!el) return; var h=document.querySelector("header.top"); var nv=document.querySelector("nav"); var off=(h?h.offsetHeight:0)+(nv?nv.offsetHeight:0)+10; var y=el.getBoundingClientRect().top+window.scrollY-off; window.scrollTo({top:Math.max(y,0),behavior:"smooth"}); }
+function scrollToContents(){ var el=document.getElementById("contents"); if(!el) return; var bar=document.querySelector(".mini-nav"); var off=(bar?bar.offsetHeight:0)+10; var y=el.getBoundingClientRect().top+window.scrollY-off; window.scrollTo({top:Math.max(y,0),behavior:"smooth"}); }
 function route(){ var id=(location.hash||"#home").slice(1); if(id==="contents"){ showSheet("home"); setTimeout(scrollToContents,30); return; } showSheet(id); }
 document.querySelectorAll("a.to-contents-link").forEach(function(a){ a.addEventListener("click",function(){ setTimeout(scrollToContents,60); }); });
 window.addEventListener("hashchange",route);
@@ -303,7 +367,7 @@ function saveSheet(id){
   persist();
   var sec=document.getElementById("sheet-"+id); if(!sec) return;
   var clone=sec.cloneNode(true);
-  clone.querySelectorAll(".actions,.saved-note,.to-contents").forEach(function(n){n.remove();});
+  clone.querySelectorAll(".actions,.saved-note,.to-contents,.progress-pill,.demo-frame-wrap,.demo-full,.hero,.toc").forEach(function(n){n.remove();});
   clone.querySelectorAll("input.f").forEach(function(inp){
     var span=document.createElement("span"); span.textContent=inp.value||""; span.className="v"+(inp.classList.contains("num")?" num":"")+(inp.classList.contains("c")?" c":""); inp.replaceWith(span);
   });
@@ -314,7 +378,44 @@ function saveSheet(id){
   var blob=new Blob([doc],{type:"text/html"});
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="trap-vegan-"+id+"-"+dateStr+".html"; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},600);
 }
-applyStore(); autoNumbers(null); route();
+
+function sheetProgress(sec){
+  var total=0,filled=0;
+  sec.querySelectorAll("[data-key]").forEach(function(el){
+    total++;
+    if(el.classList.contains("xbtn")){ if(el.classList.contains("done")) filled++; }
+    else if(String(el.value||"").trim()!=="") filled++;
+  });
+  return {total:total,filled:filled};
+}
+function updateProgress(){
+  var gTotal=0,gFilled=0;
+  document.querySelectorAll(".sheet[data-sheet]").forEach(function(sec){
+    var pr=sheetProgress(sec); gTotal+=pr.total; gFilled+=pr.filled;
+    var pill=sec.querySelector(".progress-pill"); if(!pill||pr.total===0) return;
+    pill.querySelector(".progress-text").textContent=pr.filled+" of "+pr.total+" filled";
+    pill.querySelector(".progress-fill").style.width=(pr.total?Math.round(pr.filled/pr.total*100):0)+"%";
+    pill.classList.toggle("complete",pr.filled===pr.total);
+  });
+  var pp=document.getElementById("packProgress");
+  if(pp&&gTotal) pp.innerHTML="<strong>"+gFilled+"</strong> of "+gTotal+" boxes filled pack-wide";
+}
+document.querySelectorAll(".sheet[data-sheet]").forEach(function(sec){
+  var actions=sec.querySelector(".actions"); if(!actions) return;
+  var pill=document.createElement("span"); pill.className="progress-pill no-print";
+  pill.innerHTML='<span class="progress-text">0 filled</span><span class="progress-bar"><span class="progress-fill"></span></span>';
+  actions.appendChild(pill);
+});
+var progressQueued=false;
+function queueProgress(){ if(progressQueued) return; progressQueued=true; requestAnimationFrame(function(){ progressQueued=false; updateProgress(); }); }
+document.addEventListener("input",queueProgress);
+document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest(".xbtn")) queueProgress(); });
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); },{threshold:0.08,rootMargin:"0px 0px -4% 0px"});
+  document.querySelectorAll(".toc-row,.note,.tbl-wrap,.demo-point,.sheet h3").forEach(function(el){ el.classList.add("reveal"); io.observe(el); });
+}
+
+applyStore(); autoNumbers(null); route(); updateProgress();
 if(store.updatedAt) document.querySelectorAll("[data-saved]").forEach(function(el){ el.textContent="Saved on this device · "+new Date(store.updatedAt).toLocaleString(); });
 })();
 </script>
