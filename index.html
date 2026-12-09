@@ -19,9 +19,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .current-section::before{content:"● ";color:var(--lime);font-size:10px}
 .contents-btn{flex:0 0 auto;background:var(--lime);color:#111;font-weight:800;font-size:13px;text-decoration:none;border-radius:999px;padding:9px 14px;min-height:40px;display:inline-flex;align-items:center}
 .contents-btn:active{transform:scale(.97)}
-nav{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;max-width:1060px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-nav::-webkit-scrollbar{display:none}
-nav a{color:#eee;text-decoration:none;font-size:12.5px;border:1px solid #454545;border-radius:999px;padding:8px 12px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;transition:background .15s,color .15s,transform .15s}
+nav{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;padding:0 10px 10px;max-width:1060px;margin:0 auto}
+nav a{color:#eee;text-decoration:none;font-size:10px;line-height:1.15;border:1px solid #454545;border-radius:12px;padding:6px 3px;white-space:normal;text-align:center;min-height:42px;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s,transform .15s}
+@media(min-width:700px){nav a{font-size:11.5px;min-height:38px}}
 nav a:active{transform:scale(.96)}
 nav a.on{background:var(--lime);color:#111;border-color:var(--lime);font-weight:800}
 main{max-width:980px;margin:0 auto;padding:18px 12px 70px}
@@ -104,8 +104,8 @@ a.toc-row:focus-visible{outline:3px solid rgba(166,201,60,.6);outline-offset:2px
 .to-contents{margin:0 0 12px}
 a.to-contents-link{display:inline-flex;align-items:center;min-height:40px;color:var(--lime-d);font-weight:800;font-size:13.5px;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px}
 a.to-contents-link:active{transform:scale(.97)}
-.sheet{scroll-margin-top:130px}
-#contents{scroll-margin-top:130px}
+.sheet{scroll-margin-top:175px}
+#contents{scroll-margin-top:175px}
 /* embedded demo */
 .demo-intro{font-size:15px;line-height:1.55}
 .demo-frame-wrap{max-width:440px;margin:16px auto 6px;background:#111;border-radius:30px;padding:10px;box-shadow:0 22px 50px rgba(0,0,0,.28),0 0 0 2px #333}
@@ -163,7 +163,7 @@ details.qa[open ] .qa-chev{transform:rotate(180deg)}
 }
 </style></head>
 <body>
-<header class="mini-nav no-print"><div class="mini-row"><a class="mini-brand" href="#home"><img src="logo.png" alt="Trap Vegan logo"><span>Trap Vegan <em>Owner Pack</em></span></a><span class="current-section" id="currentSection">Start Here</span><a class="contents-btn" href="#contents">☰ Contents</a></div><nav id="nav"><a class="navlink" href="#home">Start Here</a><a class="navlink" href="#app">App + Dashboard</a><a class="navlink" href="#questions">Questions, Answered</a><a class="navlink" href="#inv-produce">Inventory — Produce</a><a class="navlink" href="#inv-frozen">Inventory — Frozen</a><a class="navlink" href="#inv-proteins">Inventory — Proteins & Alternatives</a><a class="navlink" href="#inv-dry">Inventory — Dry Goods & Bread</a><a class="navlink" href="#inv-beverages">Inventory — Beverages & Smoothies</a><a class="navlink" href="#inv-packaging">Inventory — Packaging & Cleaning</a><a class="navlink" href="#inv-blank-master">Inventory — Blank Master</a><a class="navlink" href="#vendor-order-guide">Vendor Order Guide</a><a class="navlink" href="#daily-prep">Daily Prep + 86 Board</a><a class="navlink" href="#waste-log">Waste Log</a><a class="navlink" href="#opening-checklist">Opening Checklist</a><a class="navlink" href="#closing-checklist">Closing Checklist</a><a class="navlink" href="#temp-cleaning-log">Temperature + Cleaning Log</a><a class="navlink" href="#weekly-numbers">Weekly Numbers</a><a class="navlink" href="#elevate">Elevate: 90 Days</a></nav></header>
+<header class="mini-nav no-print"><div class="mini-row"><a class="mini-brand" href="#home"><img src="logo.png" alt="Trap Vegan logo"><span>Trap Vegan <em>Owner Pack</em></span></a><span class="current-section" id="currentSection">Start Here</span><a class="contents-btn" href="#contents">☰ Contents</a></div><nav id="nav"><a class="navlink" href="#home" title="Start Here">Start</a><a class="navlink" href="#app" title="App + Dashboard">App</a><a class="navlink" href="#questions" title="Questions, Answered">Q&A</a><a class="navlink" href="#inv-produce" title="Inventory — Produce">Produce</a><a class="navlink" href="#inv-frozen" title="Inventory — Frozen">Frozen</a><a class="navlink" href="#inv-proteins" title="Inventory — Proteins & Alternatives">Proteins</a><a class="navlink" href="#inv-dry" title="Inventory — Dry Goods & Bread">Dry Goods</a><a class="navlink" href="#inv-beverages" title="Inventory — Beverages & Smoothies">Drinks</a><a class="navlink" href="#inv-packaging" title="Inventory — Packaging & Cleaning">Packing</a><a class="navlink" href="#inv-blank-master" title="Inventory — Blank Master">Master</a><a class="navlink" href="#vendor-order-guide" title="Vendor Order Guide">Vendor</a><a class="navlink" href="#daily-prep" title="Daily Prep + 86 Board">Prep +86</a><a class="navlink" href="#waste-log" title="Waste Log">Waste</a><a class="navlink" href="#opening-checklist" title="Opening Checklist">Opening</a><a class="navlink" href="#closing-checklist" title="Closing Checklist">Closing</a><a class="navlink" href="#temp-cleaning-log" title="Temperature + Cleaning Log">Temp Log</a><a class="navlink" href="#weekly-numbers" title="Weekly Numbers">Numbers</a><a class="navlink" href="#elevate" title="Elevate: 90 Days">Elevate</a></nav></header>
 <main>
 <section class="sheet" id="sheet-home" data-sheet="home">
 <div class="hero no-print"><img class="hero-logo" src="logo.png" alt="Trap Vegan logo"><p class="hero-eyebrow">OWNER PACK</p><h2>Start Here</h2><p class="hero-sub">One pack. Every sheet the house runs on. No account, no app to install — this page is the pack.</p><p class="hero-tag">DOPE • HEALTHY • GOOD AF</p><div class="hero-actions"><a class="hero-btn primary" href="#app">▶ Try the app + dashboard</a><a class="hero-btn ghost" href="#inv-produce">Start a count</a><a class="hero-btn ghost" href="#contents">☰ Contents</a></div><div class="hero-chips"><span class="chip"><strong>14</strong> working sheets</span><span class="chip">Your real menu inside</span><span class="chip">Saves on this device</span><span class="chip" id="packProgress">Ready when you are</span></div></div>
@@ -395,7 +395,7 @@ function showSheet(id){
   document.querySelectorAll(".sheet").forEach(function(sec){ var on=sec.id==="sheet-"+id; sec.classList.toggle("active",on); if(on)found=true; });
   if(!found){ document.getElementById("sheet-home").classList.add("active"); id="home"; }
   var label="Start Here";
-  document.querySelectorAll("nav a").forEach(function(a){ var on=a.getAttribute("href")==="#"+id; a.classList.toggle("on",on); if(on){ label=a.textContent; if(a.scrollIntoView) a.scrollIntoView({block:"nearest",inline:"center"}); } });
+  document.querySelectorAll("nav a").forEach(function(a){ var on=a.getAttribute("href")==="#"+id; a.classList.toggle("on",on); if(on){ label=a.title||a.textContent; } });
   var cs=document.getElementById("currentSection"); if(cs) cs.textContent=label;
   window.scrollTo({top:0,behavior:"auto"});
   updateProgress();
